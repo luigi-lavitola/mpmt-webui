@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}mPMT WebUI — Dashboard{% endblock %}
+
+{% block body %}
+<header class="topbar">
+    <h1>mPMT WebUI</h1>
+    <div class="topbar-info">
+        <span>RPC: <code>{{ mss_url }}</code></span>
+        <span>Poll: {{ poll_interval }}s</span>
+        <span id="last-updated">Last updated: —</span>
+    </div>
+</header>
+
+<div id="error-banner" class="error-banner" hidden></div>
+
+<section>
+    <div class="section-header">
+        <h2>Channels</h2>
+        <div class="actions">
+            <button id="enable-all" class="btn">Enable all</button>
+            <button id="disable-all" class="btn btn-danger">Disable all</button>
+            <button id="power-on-all" class="btn">Power ON all (PMT)</button>
+            <button id="power-off-all" class="btn btn-danger">Power OFF all (PMT)</button>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table id="channels-table">
+            <thead>
+                <tr>
+                    <th>Ch</th>
+                    <th>Type</th>
+                    <th>Online</th>
+                    <th>Status</th>
+                    <th>Alarm</th>
+                    <th>Vset</th>
+                    <th>V</th>
+                    <th>I</th>
+                    <th>T</th>
+                    <th>Threshold</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>Sensors</h2>
+    <div class="table-wrap">
+        <table id="sensors-table">
+            <thead>
+                <tr><th>Field</th><th>Value</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <h2>History</h2>
+    </div>
+    <div class="filter-row">
+        <label>Field
+            <select id="history-source"></select>
+        </label>
+        <label>Points
+            <input type="number" id="history-limit" value="100" min="10" max="1000" step="10">
+        </label>
+        <button id="history-table-toggle" class="btn btn-small">Show table</button>
+    </div>
+    <div class="chart-wrap">
+        <canvas id="history-canvas"></canvas>
+        <div id="history-tooltip" class="chart-tooltip" hidden></div>
+    </div>
+    <div class="table-wrap" id="history-table-wrap" hidden>
+        <table id="history-table">
+            <thead><tr><th>Time</th><th>Value</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+    window.POLL_INTERVAL_SECONDS = {{ poll_interval }};
+</script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

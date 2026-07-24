@@ -1,0 +1,24 @@
+[project]
+name = "mpmt-webui"
+version = "0.1.0"
+description = "Web dashboard and remote control for the mpmt-mss RPC service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.1.0",
+    "flask-sqlalchemy>=3.1.1",
+    "mpmt-mss",
+]
+
+[project.scripts]
+mpmt-webui = "mpmt_webui.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mpmt_webui"]
+
+[tool.uv.sources]
+mpmt-mss = { path = "../mpmt-mss", editable = true }
